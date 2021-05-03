@@ -4,4 +4,4 @@ https://github.com/matsuu/docker-isucon
 
 
 * [pprofの導入と解析](https://github.com/TomoyukiSugiyama/isucon7-qualify/wiki/pprof)
-* [slow query logの導入と解析]
+* [slow query logの導入と解析](https://github.com/TomoyukiSugiyama/isucon7-qualify/wiki/slow-query-log)
