@@ -27,7 +27,10 @@ Bye
 $ docker cp isucon7-qualifier_db_1:/var/log/mysql/slow_query.log slow_query.log
 ```
 
-# 解析結果
+# 解析
+
+https://ptune.jp/tech/how-to-check-mysql-slow-query/
+
 imageのクエリに時間がかかっている
 ```
 # Time: 2021-05-03T05:53:02.409300Z
