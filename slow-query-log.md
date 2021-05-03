@@ -26,3 +26,13 @@ Bye
 ```sh
 $ docker cp isucon7-qualifier_db_1:/var/log/mysql/slow_query.log slow_query.log
 ```
+
+# 解析結果
+imageのクエリに時間がかかっている
+```
+# Time: 2021-05-03T05:53:02.409300Z
+# User@Host: isucon[isucon] @  [192.168.192.3]  Id:   459
+# Query_time: 1.802691  Lock_time: 0.000024 Rows_sent: 13  Rows_examined: 1055
+SET timestamp=1620021182;
+SELECT name, data FROM image WHERE name = '8e4c19ddf58b761c97bbfcf7e6279f0c793c4156.png';
+```
