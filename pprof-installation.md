@@ -19,12 +19,16 @@ func main() {
 ```sh
 ＃ ビルド
 $ docker-compose up -d --build app
+＃ ビルドキャッシュが残っている場合は、キャッシュなしでビルドして起動
+$ docker-compose build --no-cache app
+$ docker-compose up -d app
 # ログイン
 $ docker exec -it isucon7-qualifier_app_1 bash
-(# ホストマシンでベンチを実行しておく)
+(# あらかじめホストマシンでベンチを実行し、計測する)
 ($ docker-compose up bench)
 # プロファイラを実行
 go# go tool pprof http://localhost:6060/debug/pprof/profile
+# main関数を解析
 (pprof) list main
 Total: 4.41s
 ROUTINE ======================== main.(*Renderer).Render in /home/isucon/isubata/webapp/go/src/isubata/app.go
@@ -135,7 +139,6 @@ ROUTINE ======================== main.jsonifyMessage in /home/isucon/isubata/web
          .          .    368:}
          .          .    369:
          .          .    370:func getMessage(c echo.Context) error {
-
 ```
 
 
