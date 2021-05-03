@@ -1,3 +1,5 @@
-Welcome to the isucon7-qualify wiki!
+下記リンクに従って構築する。
+https://github.com/matsuu/docker-isucon
 
-* [pprof](https://github.com/TomoyukiSugiyama/isucon7-qualify/wiki/pprof-installation)
+
+* [pprofの導入と解析](https://github.com/TomoyukiSugiyama/isucon7-qualify/wiki/pprof-installation)
