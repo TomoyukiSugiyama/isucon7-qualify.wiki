@@ -73,4 +73,69 @@ ROUTINE ======================== main.ensureLogin in /home/isucon/isubata/webapp
          .          .    166:           sess, _ := session.Get("session", c)
 
 ```
+# 解析結果
+getIconとjsonifyMessageに時間がかかっていることがわかる
+
+```go
+ROUTINE ======================== main.getIcon in /home/isucon/isubata/webapp/go/src/isubata/app.go
+         0      1.40s (flat, cum) 32.18% of Total
+         .          .    684:}
+         .          .    685:
+         .          .    686:func getIcon(c echo.Context) error {
+         .          .    687:   var name string
+         .          .    688:   var data []byte
+         .      100ms    689:   err := db.QueryRow("SELECT name, data FROM image WHERE name = ?",
+         .      1.20s    690:           c.Param("file_name")).Scan(&name, &data)
+         .          .    691:   if err == sql.ErrNoRows {
+         .          .    692:           return echo.ErrNotFound
+         .          .    693:   }
+         .          .    694:   if err != nil {
+         .          .    695:           return err
+         .          .    696:   }
+         .          .    697:
+         .          .    698:   mime := ""
+         .          .    699:   switch true {
+         .          .    700:   case strings.HasSuffix(name, ".jpg"), strings.HasSuffix(name, ".jpeg"):
+         .          .    701:           mime = "image/jpeg"
+         .          .    702:   case strings.HasSuffix(name, ".png"):
+         .          .    703:           mime = "image/png"
+         .          .    704:   case strings.HasSuffix(name, ".gif"):
+         .          .    705:           mime = "image/gif"
+         .          .    706:   default:
+         .          .    707:           return echo.ErrNotFound
+         .          .    708:   }
+         .      100ms    709:   return c.Blob(http.StatusOK, mime, data)
+         .          .    710:}
+         .          .    711:
+         .          .    712:func tAdd(a, b int64) int64 {
+         .          .    713:   return a + b
+         .          .    714:}
+```
+
+```go
+ROUTINE ======================== main.jsonifyMessage in /home/isucon/isubata/webapp/go/src/isubata/app.go
+         0      390ms (flat, cum)  8.84% of Total
+         .          .    351:   return c.NoContent(204)
+         .          .    352:}
+         .          .    353:
+         .          .    354:func jsonifyMessage(m Message) (map[string]interface{}, error) {
+         .          .    355:   u := User{}
+         .      380ms    356:   err := db.Get(&u, "SELECT name, display_name, avatar_icon FROM user WHERE id = ?",
+         .          .    357:           m.UserID)
+         .          .    358:   if err != nil {
+         .          .    359:           return nil, err
+         .          .    360:   }
+         .          .    361:
+         .          .    362:   r := make(map[string]interface{})
+         .          .    363:   r["id"] = m.ID
+         .          .    364:   r["user"] = u
+         .       10ms    365:   r["date"] = m.CreatedAt.Format("2006/01/02 15:04:05")
+         .          .    366:   r["content"] = m.Content
+         .          .    367:   return r, nil
+         .          .    368:}
+         .          .    369:
+         .          .    370:func getMessage(c echo.Context) error {
+
+```
+
 
