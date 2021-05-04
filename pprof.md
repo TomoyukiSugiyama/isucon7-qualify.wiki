@@ -23,7 +23,7 @@ $ docker-compose up -d --build app
 $ docker-compose build --no-cache app
 $ docker-compose up -d app
 # ログイン
-$ docker exec -it isucon7-qualifier_app_1 bash
+$ docker exec -it isucon7-qualifier-docker_app_1 bash
 (# あらかじめホストマシンでベンチを実行し、計測する)
 ($ docker-compose up bench)
 # プロファイラを実行
