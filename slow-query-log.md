@@ -2,7 +2,7 @@
 
 ```sh
 # dbにログイン
-$ docker exec -it isucon7-qualifier_db_1 bash
+$ docker exec -it isucon7-qualifier-docker_db_1 bash
 # mysqlを起動
 $ mysql
 # スローログクエリをONに設定し、ファイルに出力する
@@ -24,7 +24,7 @@ Bye
 
 # コンテナからホストマシンにログをコピー
 ```sh
-$ docker cp isucon7-qualifier_db_1:/var/log/mysql/slow_query.log slow_query.log
+$ docker cp isucon7-qualifier-docker_db_1:/var/log/mysql/slow_query.log slow_query.log
 ```
 
 # 解析
